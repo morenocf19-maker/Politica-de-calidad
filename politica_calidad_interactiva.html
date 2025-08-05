@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Política de Calidad Interactiva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      line-height: 1.4;
+    }
+    .card {
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card:hover {
+      background: #f9f9f9;
+    }
+    .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .blue { background: #1f5fa1; color: white; }
+    .gold { background: #d2981f; color: white; }
+    .red { background: #a11f4f; color: white; }
+    .green { background: #1f7f3d; color: white; }
+    .center {
+      background: #f0f0f0;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 16px 0;
+    }
+    #controls {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 16px;
+      margin-right: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .primary { background: #2d6cdf; color: white; }
+    .secondary { background: #555; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Recuerda nuestra POLÍTICA DE CALIDAD</h1>
+
+  <div class="card" data-text="Seguridad de producto y cumplimiento total: Cumple con el ingreso del QMS.">
+    <div class="badge blue">1</div>
+    <div>
+      <strong>Seguridad de producto y cumplimiento total:</strong>
+      <div>Cumple con el ingreso del QMS.</div>
+    </div>
+  </div>
+
+  <div class="card" data-text="Preferencia y consistencia: Detecta producto fuera de perfil con la degustación.">
+    <div class="badge gold">2</div>
+    <div>
+      <strong>Preferencia y consistencia:</strong>
+      <div>Detecta producto fuera de perfil con la degustación.</div>
+    </div>
+  </div>
+
+  <div class="card" data-text="Compromiso de todos: Evita cualquier evento que impacte la producción.">
+    <div class="badge red">3</div>
+    <div>
+      <strong>Compromiso de todos:</strong>
+      <div>Evita cualquier evento que impacte la producción.</div>
+    </div>
+  </div>
+
+  <div class="card" data-text="Cero defectos y no desperdicio: Evita que nuestros productos tengan defectos.">
+    <div class="badge green">4</div>
+    <div>
+      <strong>Cero defectos y no desperdicio:</strong>
+      <div>Evita que nuestros productos tengan defectos.</div>
+    </div>
+  </div>
+
+  <div class="center" data-text="Mejorando la calidad de vida y contribuyendo a un futuro más saludable.">
+    <em>Mejorando la calidad de vida y contribuyendo a un futuro más saludable.</em>
+  </div>
+
+  <div id="controls">
+    <button class="primary" id="playAll">Reproducir todo</button>
+    <button class="secondary" id="stop">Detener</button>
+  </div>
+
+  <script>
+    function speak(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-ES';
+      utter.rate = 1;
+      utter.pitch = 1;
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.querySelectorAll('.card, .center').forEach(el => {
+      el.addEventListener('click', () => {
+        const texto = el.getAttribute('data-text');
+        speak(texto);
+      });
+    });
+
+    document.getElementById('playAll').addEventListener('click', async () => {
+      const items = [...document.querySelectorAll('.card, .center')];
+      for (const el of items) {
+        const texto = el.getAttribute('data-text');
+        await new Promise(resolve => {
+          const utter = new SpeechSynthesisUtterance(texto);
+          utter.lang = 'es-ES';
+          utter.rate = 1;
+          utter.pitch = 1;
+          utter.onend = () => resolve();
+          window.speechSynthesis.speak(utter);
+        });
+        await new Promise(r => setTimeout(r, 300));
+      }
+    });
+
+    document.getElementById('stop').addEventListener('click', () => {
+      window.speechSynthesis.cancel();
+    });
+  </script>
+</body>
+</html>
